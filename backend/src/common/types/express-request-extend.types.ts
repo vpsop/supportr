@@ -1,12 +1,11 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 
-import { JwtPayload } from './jwt-payload.type';
+import type { JwtPayload } from './jwt-payload.type';
 
 declare global {
     namespace Express {
-        interface Request {
-            user?: JwtPayload;
-        }
+        /* eslint-disable @typescript-eslint/no-empty-object-type */
+        interface User extends JwtPayload {}
     }
 }
 
