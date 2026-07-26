@@ -7,6 +7,7 @@ import {
     HttpStatus,
     BadRequestException,
     Logger,
+    type RawBodyRequest,
 } from '@nestjs/common';
 import { WebhookService } from './webhook.service';
 import { type Request } from 'express';
@@ -20,11 +21,10 @@ export class WebhookController {
     @Post('razorpay')
     @HttpCode(HttpStatus.OK)
     handleRazorpayWebhook(
-        @Req() req: Request,
+        @Req() req: RawBodyRequest<Request>,
         @Headers('x-razorpay-signature') signature: string,
     ) {
-        const rawBody: Buffer | undefined = req['rawBody'] as
-            Buffer | undefined;
+        const rawBody = req.rawBody;
 
         if (!rawBody) {
             this.logger.error('Webhook received with no raw body');
