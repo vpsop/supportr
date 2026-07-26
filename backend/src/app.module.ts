@@ -21,6 +21,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { validate } from './config/env.validation';
 import { EnvService } from './config/env.service';
+import { SupportrConfigModule } from './config/config.module';
 
 @Module({
     imports: [
@@ -32,6 +33,7 @@ import { EnvService } from './config/env.service';
 
         // Database
         MongooseModule.forRootAsync({
+            imports: [SupportrConfigModule],
             useFactory: (envService: EnvService) => ({
                 uri: envService.mongodbDatabaseUri,
             }),
