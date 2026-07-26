@@ -4,7 +4,6 @@ import {
     IsEnum,
     IsInt,
     IsString,
-    IsUrl,
     Min,
     validateSync,
 } from 'class-validator';
@@ -73,7 +72,7 @@ export class EnvironmentVariables {
     @IsBoolean()
     S3_FORCE_PATH_STYLE: boolean;
 
-    @IsUrl()
+    @IsString()
     FRONTEND_URL: string;
 }
 
