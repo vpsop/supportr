@@ -31,7 +31,7 @@ export class MailService implements OnModuleInit {
     }
 
     private get fromAddress() {
-        return `${this.fromName} <${this.from}>`;
+        return `"${this.fromName}" <${this.from}>`;
     }
 
     private async send(
