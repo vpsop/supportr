@@ -19,7 +19,7 @@ import { CreatorsService } from './creators.service';
 import { StorageService } from '../storage/storage.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdateTippingPreferencesDto } from './dto/update-tipping-preferences.dto';
-import { JwtPayload } from '../../common/types/jwt-payload.type';
+import { type JwtPayload } from '../../common/types/jwt-payload.type';
 
 @Controller({ path: 'creators', version: '1' })
 export class CreatorsController {
