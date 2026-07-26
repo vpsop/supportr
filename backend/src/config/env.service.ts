@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 import { EnvironmentVariables, NodeEnv } from './env.validation';
+import ms from 'ms';
 
 @Injectable()
 export class EnvService {
@@ -35,7 +36,7 @@ export class EnvService {
         return this.config.get('JWT_SECRET', { infer: true });
     }
 
-    get jwtExpiresIn(): string {
+    get jwtExpiresIn(): ms.StringValue {
         return this.config.get('JWT_EXPIRES_IN', {
             infer: true,
         });

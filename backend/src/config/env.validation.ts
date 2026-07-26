@@ -8,6 +8,7 @@ import {
     Min,
     validateSync,
 } from 'class-validator';
+import ms from 'ms';
 
 export enum NodeEnv {
     Development = 'development',
@@ -30,7 +31,7 @@ export class EnvironmentVariables {
     JWT_SECRET: string;
 
     @IsString()
-    JWT_EXPIRES_IN: string;
+    JWT_EXPIRES_IN: ms.StringValue;
 
     @IsString()
     MAILGUN_API_KEY: string;
